@@ -1289,3 +1289,39 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
   .logo-wall-7 li { height: 64px; padding: 10px; }
   .logo-wall-7 img.sized { height: calc(32px * var(--s)); max-height: 32px; }
 }
+
+/* ---------- v6.2: inner pages ---------- */
+/* flat cards: boxes become columns with a rule on top */
+.decard .glass.card, .decard .brand-fill.card, .decard .dark.card, .decard .glass.card.spot {
+  background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+  border-radius: 0; padding: 22px 0 0; border-top: 2px solid rgba(19,92,102,0.35); color: inherit; }
+.decard .glass.spot::before { display: none; }
+.decard .brand-fill.card, .decard .dark.card { border-top-color: var(--brand); }
+.decard .brand-fill.card p, .decard .brand-fill.card .muted { color: var(--ink-3); }
+.decard .grid { column-gap: clamp(20px, 3vw, 44px); row-gap: 36px; }
+.on-dark.decard .glass.card, .on-dark.decard .brand-fill.card, .on-dark.decard .dark.card { border-top-color: rgba(143,227,224,0.55); }
+.on-dark.decard .brand-fill.card p, .on-dark.decard .muted, .on-dark.decard .small { color: rgba(255,255,255,0.74); }
+.on-dark.decard .label, .on-dark.decard .teal { color: #8FE3E0; }
+.decard .soft { background: rgba(255,255,255,0.55); }
+.decard .referral { padding: 22px 0 0; }
+.decard .big-num { color: var(--brand); }
+.on-dark.decard .big-num { color: #8FE3E0; }
+.band-join { padding-top: 0; }
+
+/* work page: client rows on ink, two posts per screen on phones */
+.work-band .client.glass { background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; padding: 36px 0; border-top: 1px solid rgba(255,255,255,0.14); }
+.work-band .client.glass:first-child { border-top: 0; padding-top: 0; }
+.work-band .client-logo { background: #fff; border: 0; }
+.work-band .btn-dark { background: #fff; color: var(--ink); }
+.work-band .btn-dark:hover { background: #E9F2F1; color: var(--ink); }
+.work-band .arrow { background: transparent; color: #fff; border-color: rgba(255,255,255,0.3); }
+.work-band .chip, .work-band .badge-dark { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.2); }
+.work-band .client .soft.stat { background: none; border-radius: 0; padding: 14px 0 0; border-top: 1px solid rgba(255,255,255,0.16); }
+.work-band .client .stat .num { color: #fff; }
+.work-band .client .stat .lbl { color: rgba(255,255,255,0.68); }
+@media (max-width: 760px) {
+  .work-band .carousel { grid-auto-columns: 46%; }
+  .work-band .client.glass { padding: 28px 0; }
+  .work-band .client-logo { width: 56px; height: 56px; }
+  .work-band .client h2.h4 { font-size: 22px !important; }
+}
