@@ -1272,3 +1272,20 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
   .marquee-phone + .marquee-phone { margin-top: 14px; }
 }
 @media (max-width: 760px) { .marquee-phone .marquee-track { animation-duration: 26s; } .marquee-phone.marquee-rev .marquee-track { animation-duration: 30s; } }
+/* Chili House clients: logos back in view under the credit line */
+.cobrand-block { margin-top: 40px; display: flex; flex-direction: column; gap: 22px; }
+.cobrand-block .cobrand-line { margin-top: 0; }
+.logo-wall-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.logo-wall-7 li { height: 96px; padding: 16px 18px; }
+@media (max-width: 1024px) { .logo-wall-7 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .logo-wall.logo-wall-7 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .logo-wall-7 li { height: 76px; padding: 12px; }
+  .logo-wall-7 img.sized { height: calc(46px * var(--s)); max-height: 46px; }
+}
+.logo-wall-7 img.sized { height: calc(44px * var(--s)); max-height: 44px; }
+@media (max-width: 760px) {
+  .logo-wall.logo-wall-7 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .logo-wall-7 li { height: 64px; padding: 10px; }
+  .logo-wall-7 img.sized { height: calc(32px * var(--s)); max-height: 32px; }
+}
