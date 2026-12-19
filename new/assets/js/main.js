@@ -5,9 +5,9 @@
 /* ---- Edit these in one place ---- */
 const RRJETI = {
   FEE_RATE: 0.10,             // 10% of gross monthly revenue
-  ADS_SHARE_OF_FEE: 0.40,     // share of the fee that goes to Meta ads
-  PRODUCTION_SHARE: 0.35,     // photo, video, design, website
-  MIN_MONTHLY_REVENUE: 5000,  // percentage model threshold (€ gross)
+  MIN_FEE: 250,               // minimum monthly fee (€), open to every business
+  // what goes straight into the client's ads, by our monthly fee: [fee from, € into ads]
+  ADS_TIERS: [[500, 200], [400, 150], [300, 100], [250, 50]],
   FORMSPREE: 'https://formspree.io/f/moqgzlvo',
   WHATSAPP: '38345775515',    // +383 45 77 55 15
   META_PIXEL_ID: '',          // e.g. '1234567890'; empty = pixel never loads
@@ -60,7 +60,7 @@ const store = {
 /* ---------- WhatsApp links ---------- */
 $$('[data-wa]').forEach(a => {
   if (RRJETI.WHATSAPP) {
-    a.href = 'https://wa.me/' + RRJETI.WHATSAPP + '?text=' + encodeURIComponent(t('Përshëndetje Rrjeti, dua të di më shumë për marketingun me 10%.', 'Hi Rrjeti, I would like to know more about the 10% marketing.'));
+    a.href = 'https://wa.me/' + RRJETI.WHATSAPP + '?text=' + encodeURIComponent(t('Përshëndetje Rrjeti, dua të di më shumë për partneritetin me 10%.', 'Hi Rrjeti, I would like to know more about the 10% partnership.'));
     a.target = '_blank'; a.rel = 'noopener';
   }
 });
@@ -74,7 +74,7 @@ $$('[data-chilli]').forEach(a => {
 /* ---------- logos: same visual weight ----------
    Wide logos get shorter, square logos get smaller, so none looks huge.
    Sets --s = 1/sqrt(aspect ratio); CSS turns it into a height. */
-$$('.logo-tile img, .client-logo img').forEach(img => {
+$$('.logo-tile img, .client-logo img, .mq-logo img').forEach(img => {
   const fit = () => {
     if (!img.naturalWidth) return;
     const r = img.naturalWidth / img.naturalHeight;
@@ -154,28 +154,23 @@ if (window.matchMedia('(hover: hover)').matches && !reduceMotion) {
 }
 
 /* ---------- calculator ---------- */
+const feeFor = rev => Math.max(RRJETI.MIN_FEE, rev * RRJETI.FEE_RATE);
+const adsFor = fee => { const t = RRJETI.ADS_TIERS.find(([from]) => fee >= from); return t ? t[1] : RRJETI.ADS_TIERS[RRJETI.ADS_TIERS.length - 1][1]; };
+const topTier = () => RRJETI.ADS_TIERS[0][0];
 (() => {
   const range = $('#calc-rev');
   if (!range) return;
   const set = (sel, v) => $$(sel).forEach(el => { el.textContent = v; });
   const update = () => {
     const rev = Number(range.value);
-    const fee = rev * RRJETI.FEE_RATE;
-    const ads = fee * RRJETI.ADS_SHARE_OF_FEE;
-    const prod = fee * RRJETI.PRODUCTION_SHARE;
+    const fee = feeFor(rev);
+    const ads = adsFor(fee);
     set('[data-calc="rev"]', eur(rev));
     set('[data-calc="fee"]', eur(fee));
-    set('[data-calc="ads"]', eur(ads));
-    set('[data-calc="prod"]', eur(prod));
-    set('[data-calc="rest"]', eur(fee - ads - prod));
-    set('[data-calc="ads-pct"]', Math.round(RRJETI.ADS_SHARE_OF_FEE * 100) + '%');
-    set('[data-calc="prod-pct"]', Math.round(RRJETI.PRODUCTION_SHARE * 100) + '%');
-    const a = $('.b-ads'), p = $('.b-prod');
-    if (a) a.style.width = (RRJETI.ADS_SHARE_OF_FEE * 100) + '%';
-    if (p) p.style.width = (RRJETI.PRODUCTION_SHARE * 100) + '%';
+    set('[data-calc="ads"]', (fee > topTier() ? t('të paktën ', 'at least ') : '') + eur(ads));
+    const min = $('[data-calc="min"]');
+    if (min) min.hidden = rev * RRJETI.FEE_RATE > RRJETI.MIN_FEE;
     range.setAttribute('aria-valuetext', eur(rev) + t(' qarkullim bruto, ', ' gross revenue, ') + eur(fee) + t(' në muaj', ' a month'));
-    const low = $('#calc-low');
-    if (low) low.hidden = rev > RRJETI.MIN_MONTHLY_REVENUE;
   };
   range.addEventListener('input', update);
   update();
@@ -191,12 +186,11 @@ $$('[data-tabs]').forEach(wrap => {
       t.tabIndex = on ? 0 : -1;
     });
     const rev = Number(tab.dataset.rev);
-    const fee = rev * RRJETI.FEE_RATE;
+    const fee = feeFor(rev), ads = adsFor(fee);
     $$('[data-ex="rev"]', wrap).forEach(e => { e.textContent = eur(rev); });
     $$('[data-ex="fee"]', wrap).forEach(e => { e.textContent = eur(fee); });
-    $$('[data-ex="ads"]', wrap).forEach(e => { e.textContent = eur(fee * RRJETI.ADS_SHARE_OF_FEE); });
-    $$('[data-ex="prod"]', wrap).forEach(e => { e.textContent = eur(fee * RRJETI.PRODUCTION_SHARE); });
-    $$('[data-ex="rest"]', wrap).forEach(e => { e.textContent = eur(fee * (1 - RRJETI.ADS_SHARE_OF_FEE - RRJETI.PRODUCTION_SHARE)); });
+    $$('[data-ex="ads"]', wrap).forEach(e => { e.textContent = (fee > topTier() ? t('të paktën ', 'at least ') : '') + eur(ads); });
+    $$('[data-ex="min"]', wrap).forEach(e => { e.hidden = rev * RRJETI.FEE_RATE > RRJETI.MIN_FEE; });
   };
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => show(t));

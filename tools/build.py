@@ -200,11 +200,10 @@ def org_node(lang):
         'knowsLanguage': ['sq', 'en'],
         'contactPoint': {'@type': 'ContactPoint', 'telephone': '+38345775515', 'contactType': 'sales', 'availableLanguage': ['Albanian', 'English']},
         'makesOffer': [
-            {'@type': 'Offer', 'name': 'Marketing me 10%' if sq else 'Marketing for 10%',
-             'description': ('Gjithë marketingu (reklama në Meta, përmbajtje, foto, video, website) për 10% të qarkullimit bruto mujor. Reklamat paguhen nga kjo shumë. Për biznese shërbimesh me 5.000 €+ qarkullim në muaj.'
-                             if sq else 'All marketing (Meta ads, content, photo, video, website) for 10% of gross monthly revenue. Ads are paid from this amount. For service businesses with €5,000+ monthly revenue.')},
-            {'@type': 'Offer', 'name': 'Çmim fiks mujor' if sq else 'Fixed monthly price',
-             'description': 'Marketing me çmim fiks mujor për biznese me produkte ose nën 5.000 € qarkullim.' if sq else 'Marketing for a fixed monthly price for product businesses or those under €5,000 revenue.'},
+            {'@type': 'Offer', 'name': 'Partneriteti me 10%' if sq else 'The 10% partnership',
+             'description': ('Gjithë marketingu (reklama në Meta, 15+ postime në muaj, foto dhe video profesionale, landing page, strategji) për 10% të qarkullimit bruto mujor, minimumi 250 € në muaj. Një pjesë shkon direkt në reklamat e klientit. E hapur për çdo biznes.'
+                             if sq else 'All marketing (Meta ads, 15+ posts a month, professional photo and video, landing page, strategy) for 10% of gross monthly revenue, minimum €250 a month. Part of it goes straight into the client\'s ads. Open to every business.'),
+             'priceSpecification': {'@type': 'UnitPriceSpecification', 'minPrice': 250, 'priceCurrency': 'EUR', 'unitText': 'MONTH'}}
         ],
     }
 
