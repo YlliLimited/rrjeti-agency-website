@@ -6,8 +6,7 @@
 const RRJETI = {
   FEE_RATE: 0.10,             // 10% of gross monthly revenue
   MIN_FEE: 250,               // minimum monthly fee (€), open to every business
-  // what goes straight into the client's ads, by our monthly fee: [fee from, € into ads]
-  ADS_TIERS: [[500, 200], [400, 150], [300, 100], [250, 50]],
+  MIN_ADS: 50,                // guaranteed straight into the client's ads every month (€)
   FORMSPREE: 'https://formspree.io/f/moqgzlvo',
   WHATSAPP: '38345775515',    // +383 45 77 55 15
   META_PIXEL_ID: '',          // e.g. '1234567890'; empty = pixel never loads
@@ -155,8 +154,7 @@ if (window.matchMedia('(hover: hover)').matches && !reduceMotion) {
 
 /* ---------- calculator ---------- */
 const feeFor = rev => Math.max(RRJETI.MIN_FEE, rev * RRJETI.FEE_RATE);
-const adsFor = fee => { const t = RRJETI.ADS_TIERS.find(([from]) => fee >= from); return t ? t[1] : RRJETI.ADS_TIERS[RRJETI.ADS_TIERS.length - 1][1]; };
-const topTier = () => RRJETI.ADS_TIERS[0][0];
+const adsText = () => t('të paktën ', 'at least ') + eur(RRJETI.MIN_ADS);
 (() => {
   const range = $('#calc-rev');
   if (!range) return;
@@ -164,10 +162,9 @@ const topTier = () => RRJETI.ADS_TIERS[0][0];
   const update = () => {
     const rev = Number(range.value);
     const fee = feeFor(rev);
-    const ads = adsFor(fee);
     set('[data-calc="rev"]', eur(rev));
     set('[data-calc="fee"]', eur(fee));
-    set('[data-calc="ads"]', (fee > topTier() ? t('të paktën ', 'at least ') : '') + eur(ads));
+    set('[data-calc="ads"]', adsText());
     const min = $('[data-calc="min"]');
     if (min) min.hidden = rev * RRJETI.FEE_RATE > RRJETI.MIN_FEE;
     range.setAttribute('aria-valuetext', eur(rev) + t(' qarkullim bruto, ', ' gross revenue, ') + eur(fee) + t(' në muaj', ' a month'));
@@ -186,10 +183,10 @@ $$('[data-tabs]').forEach(wrap => {
       t.tabIndex = on ? 0 : -1;
     });
     const rev = Number(tab.dataset.rev);
-    const fee = feeFor(rev), ads = adsFor(fee);
+    const fee = feeFor(rev);
     $$('[data-ex="rev"]', wrap).forEach(e => { e.textContent = eur(rev); });
     $$('[data-ex="fee"]', wrap).forEach(e => { e.textContent = eur(fee); });
-    $$('[data-ex="ads"]', wrap).forEach(e => { e.textContent = (fee > topTier() ? t('të paktën ', 'at least ') : '') + eur(ads); });
+    $$('[data-ex="ads"]', wrap).forEach(e => { e.textContent = adsText(); });
     $$('[data-ex="min"]', wrap).forEach(e => { e.hidden = rev * RRJETI.FEE_RATE > RRJETI.MIN_FEE; });
   };
   tabs.forEach((t, i) => {
