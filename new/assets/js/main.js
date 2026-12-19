@@ -73,7 +73,7 @@ $$('[data-chilli]').forEach(a => {
 /* ---------- logos: same visual weight ----------
    Wide logos get shorter, square logos get smaller, so none looks huge.
    Sets --s = 1/sqrt(aspect ratio); CSS turns it into a height. */
-$$('.logo-tile img, .client-logo img, .mq-logo img').forEach(img => {
+$$('.logo-tile img, .client-logo img, .mq-logo img, .logo-wall img').forEach(img => {
   const fit = () => {
     if (!img.naturalWidth) return;
     const r = img.naturalWidth / img.naturalHeight;
