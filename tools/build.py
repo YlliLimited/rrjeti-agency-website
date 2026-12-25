@@ -186,8 +186,8 @@ def org_node(lang):
         'url': SITE + '/',
         'logo': SITE + '/assets/img/rrjeti-logo.webp',
         'image': SITE + '/assets/img/og/og-sq.jpg',
-        'description': ('Agjencia e parë në Kosovë që ofron marketing me përqindje: reklama, përmbajtje, foto, video dhe website për 10% të qarkullimit bruto.'
-                        if sq else 'The first agency in Kosovo to offer percentage-based marketing: ads, content, photo, video and website for 10% of gross revenue.'),
+        'description': ('Agjencia e parë në Kosovë që ofron marketing me përqindje: reklama, 15+ postime në muaj, foto dhe video profesionale, landing page dhe strategji për 10% të qarkullimit bruto, minimumi 250 € në muaj.'
+                        if sq else 'The first agency in Kosovo to offer percentage-based marketing: ads, 15+ posts a month, professional photo and video, a landing page and strategy for 10% of gross revenue, minimum €250 a month.'),
         'slogan': 'Ti rritesh. Ne marrim 10%.' if sq else 'You grow. We take 10%.',
         'telephone': '+38345775515',
         'email': 'yll@rrjetiagency.com',
